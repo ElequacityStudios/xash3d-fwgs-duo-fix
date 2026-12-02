@@ -268,8 +268,24 @@ UIWindow *alertWindow;
 	//FIXME: this will display an alert if the libraries are already installed but are not loadable due to a separate error
 	if (![self isLoadable] && [LibDownloader checkSupportedForGame:self])
 	{
+		UIWindowScene *windowScene = nil;
+		for (UIScene *scene in UIApplication.sharedApplication.connectedScenes)
+		{
+			if ([scene isKindOfClass:[UIWindowScene class]] && scene.activationState == UISceneActivationStateForegroundActive)
+			{
+				windowScene = (UIWindowScene *)scene;
+				break;
+			}
+		}
+
+		if (!windowScene)
+		{
+			NSLog(@"Cannot present library prompt for %@: no active window scene", self.gameDir);
+			return;
+		}
+
 		UIViewController *vc = [[UIViewController alloc] init];
-		alertWindow = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+		alertWindow = [[UIWindow alloc] initWithWindowScene:windowScene];
 		alertWindow.windowLevel = UIWindowLevelAlert + 1.0f;
 		alertWindow.rootViewController = vc;
 		[alertWindow makeKeyAndVisible];
