@@ -4,5 +4,8 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<!-- Explicit modern launch-screen metadata: avoid iOS legacy/limited-resolution mode. -->
+	<key>UILaunchScreen</key>
+	<dict/>
 </dict>
 </plist>
