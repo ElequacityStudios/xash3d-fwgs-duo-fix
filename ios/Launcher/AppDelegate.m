@@ -71,7 +71,8 @@ int (*Host_main)(int, char **, const char *, int, const char*);
 		if (![game signGame])
 		{
 			NSLog(@"Could not sign the game: %@", game.gameInfo->title);
-			[Alert displayErrorAlertWithMessage:[NSString stringWithFormat:@"%@ is not loadable, provided certificate data may not be correct", game.gameInfo->title]];
+			[Alert displayErrorAlertWithMessage:[NSString stringWithFormat:@"%@ could not be prepared for iOS. Check that its iOS game DLLs are installed and that the signing certificate is valid.", game.gameInfo->title]];
+			return;
 		}
 	}
 
@@ -83,6 +84,12 @@ int (*Host_main)(int, char **, const char *, int, const char*);
 	}
 
 	Host_main = dlsym(engineHandle, "Host_Main");
+	if (!Host_main)
+	{
+		[Alert displayErrorAlertWithMessage:[NSString stringWithFormat:@"The Xash engine library is missing Host_Main: %s", dlerror() ?: "unknown symbol error"]];
+		return;
+	}
+
 	NSString *savedArgs = [NSUserDefaults.standardUserDefaults objectForKey:[game.gameDir stringByAppendingString:@" Launch Args"]];
 
 	if (!savedArgs)
