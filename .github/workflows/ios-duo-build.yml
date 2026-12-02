@@ -12,7 +12,7 @@ permissions:
 jobs:
   ios:
     name: iOS arm64 IPA
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 90
     steps:
       - name: Checkout
@@ -20,11 +20,12 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Verify native Apple Silicon toolchain
+      - name: Verify iOS cross-compilation toolchain
         run: |
-          test "$(uname -m)" = "arm64"
+          test "$(uname -m)" = "x86_64"
           xcodebuild -version
           cmake --version
+          xcrun --sdk iphoneos clang -arch arm64 -dM -E -x c /dev/null | grep '__arm64__'
 
       - name: Install iOS build dependencies
         run: bash scripts/gha/deps_ios.sh
