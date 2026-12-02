@@ -298,6 +298,16 @@ static void SDLash_EventHandler( const SDL_Event *ev )
 	case SDL_EVENT_WINDOW_RESIZED:
 		VID_SaveWindowSize( ev->window.data1, ev->window.data2 );
 		break;
+	case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
+	{
+		int width, height;
+
+		// The drawable can change size without the window changing its point size.
+		// Refresh the engine's pixel-to-window scale after display transitions.
+		if( SDL_GetWindowSize( host.hWnd, &width, &height ))
+			VID_SaveWindowSize( width, height );
+		break;
+	}
 	case SDL_EVENT_WINDOW_MAXIMIZED:
 		Cvar_DirectSet( &vid_maximized, "1" );
 		break;
