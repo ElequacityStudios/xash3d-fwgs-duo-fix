@@ -8,8 +8,8 @@ cp -vr /Library/Frameworks/SDL3.xcframework ./
 
 pushd hlsdk || die
 mkdir -p ../build/ios/libs || die
-cmake -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphoneos -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_SYSTEM_PROCESSOR=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 -DCMAKE_INSTALL_PREFIX=$(realpath ../build/ios/libs) -DCMAKE_BUILD_TYPE=Debug -B build -S .
-cmake --build build --target install || die
+cmake -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphoneos -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 -DCMAKE_INSTALL_PREFIX="$(realpath ../build/ios/libs)" -DCMAKE_BUILD_TYPE=Debug -B build -S . || die
+cmake --build build --target install --verbose || die
 popd || die
 
 cd ios || die
