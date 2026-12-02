@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - duo-display-resize
+  workflow_dispatch:
 
 permissions:
   contents: read
