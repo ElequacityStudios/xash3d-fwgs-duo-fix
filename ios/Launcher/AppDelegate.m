@@ -70,9 +70,11 @@ int (*Host_main)(int, char **, const char *, int, const char*);
 	{
 		if (![game signGame])
 		{
-			NSLog(@"Could not sign the game: %@", game.gameInfo->title);
-			[Alert displayErrorAlertWithMessage:[NSString stringWithFormat:@"%@ could not be prepared for iOS. Check that its iOS game DLLs are installed and that the signing certificate is valid.", game.gameInfo->title]];
-			return;
+			// Runtime signing is optional for libraries that are already signed by
+			// the IPA installation process. Preserve the launch behaviour when no
+			// P12 is configured; an unsuccessful signing attempt must not suppress
+			// the engine startup.
+			NSLog(@"Runtime signing was unavailable for %@; continuing with engine startup.", game.gameInfo->title);
 		}
 	}
 
