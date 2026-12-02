@@ -1,0 +1,34 @@
+name: Build iOS IPA (Duo fix)
+
+on:
+  push:
+    branches:
+      - duo-display-resize
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    name: iOS arm64 IPA
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Install iOS build dependencies
+        run: bash scripts/gha/deps_ios.sh
+
+      - name: Build iOS IPA
+        run: bash scripts/gha/build_ios.sh
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: xash3d-fwgs-ios-duo-fix
+          path: artifacts/xash3d-fwgs-ios-arm64.ipa
+          if-no-files-found: error
+          retention-days: 14
