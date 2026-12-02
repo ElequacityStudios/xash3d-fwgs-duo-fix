@@ -33,8 +33,24 @@ BOOL showingAlert = NO;
 		return;
 	}
 	
+	UIWindowScene *windowScene = nil;
+	for (UIScene *scene in UIApplication.sharedApplication.connectedScenes)
+	{
+		if ([scene isKindOfClass:[UIWindowScene class]] && scene.activationState == UISceneActivationStateForegroundActive)
+		{
+			windowScene = (UIWindowScene *)scene;
+			break;
+		}
+	}
+
+	if (!windowScene)
+	{
+		NSLog(@"Cannot present launcher alert: no active window scene. Message: %@", message);
+		return;
+	}
+
 	UIViewController *vc = [[UIViewController alloc] init];
-	UIWindow *alertWindow = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+	UIWindow *alertWindow = [[UIWindow alloc] initWithWindowScene:windowScene];
 	alertWindow.windowLevel = UIWindowLevelAlert + 1.0f;
 	alertWindow.rootViewController = vc;
 	[alertWindow makeKeyAndVisible];
