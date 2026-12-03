@@ -70,11 +70,8 @@ int (*Host_main)(int, char **, const char *, int, const char*);
 	{
 		if (![game signGame])
 		{
-			// Runtime signing is optional for libraries that are already signed by
-			// the IPA installation process. Preserve the launch behaviour when no
-			// P12 is configured; an unsuccessful signing attempt must not suppress
-			// the engine startup.
-			NSLog(@"Runtime signing was unavailable for %@; continuing with engine startup.", game.gameInfo->title);
+			NSLog(@"Could not sign the game: %@", game.gameInfo->title);
+			[Alert displayErrorAlertWithMessage:[NSString stringWithFormat:@"%@ is not loadable, provided certificate data may not be correct", game.gameInfo->title]];
 		}
 	}
 
@@ -86,12 +83,6 @@ int (*Host_main)(int, char **, const char *, int, const char*);
 	}
 
 	Host_main = dlsym(engineHandle, "Host_Main");
-	if (!Host_main)
-	{
-		[Alert displayErrorAlertWithMessage:[NSString stringWithFormat:@"The Xash engine library is missing Host_Main: %s", dlerror() ?: "unknown symbol error"]];
-		return;
-	}
-
 	NSString *savedArgs = [NSUserDefaults.standardUserDefaults objectForKey:[game.gameDir stringByAppendingString:@" Launch Args"]];
 
 	if (!savedArgs)
