@@ -236,13 +236,7 @@ loadwithoutlayout:
 	BOOL retVal = YES;
 	if (!self.libList)
 		[self initUnsupportedLibList];
-
-	if (self.libList.count == 0)
-	{
-		NSLog(@"No iOS game libraries were discovered for %@ (info: %@)", self.gameDir, self.gameinfoPath);
-		return NO;
-	}
-
+	
 	for (NSString *lib in self.libList)
 	{
 		const char *cPath;
@@ -335,18 +329,12 @@ UIWindow *alertWindow;
 		dll_path = [self.URL.path stringByAppendingPathComponent:@"cl_dlls"];
 	
 	NSMutableArray<NSString*> *list = [[NSMutableArray alloc] init];
-	if (gamedllname.length > 0)
-		[list addObject:[gamedllname stringByAppendingString:@"_ios_arm64.dylib"]];
-
-	// Publish the expected game DLL even if cl_dlls is absent. Leaving libList
-	// nil made isLoadable treat an undiscovered library set as loadable.
-	self.libList = list.copy;
-
-	NSError *error = nil;
+	[list addObject:[gamedllname stringByAppendingString:@"_ios_arm64.dylib"]];
+	NSError *error;
 	NSArray *files = [NSFileManager.defaultManager contentsOfDirectoryAtPath:dll_path error:&error];
 	if (error)
 	{
-		NSLog(@"Could not list optional client DLL directory %@ for %@: %@", dll_path, self.gameDir, error.localizedDescription);
+		NSLog(@"Error while listing dlls: %@", error.localizedDescription);
 		return;
 	}
 	
