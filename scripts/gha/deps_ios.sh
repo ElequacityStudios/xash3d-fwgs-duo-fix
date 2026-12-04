@@ -7,7 +7,6 @@ git submodule update --init --checkout 3rdparty/zsign 3rdparty/openssl 3rdparty/
 
 SDL_VERSION=3.4.18
 git clone https://github.com/libsdl-org/SDL -b "release-$SDL_VERSION"
-python3 scripts/gha/patch_sdl_uikit.py || exit 1
 
 cd SDL/Xcode/SDL || exit 1
 xcodebuild -target SDL3.xcframework -configuration Release || exit 1
